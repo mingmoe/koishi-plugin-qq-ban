@@ -4,16 +4,17 @@ commands:
     usage: |-
       Mute the given group member. The bot needs to be an administrator of the group.
       The duration accepts common English and Chinese forms, and segments add up,
-      e.g. 600 (seconds), 10m, 1h30m, 1 hour and 30 minutes, 2 days.
+      e.g. 10 (minutes), 10m, 1h30m, 1 hour and 30 minutes, 2 days.
       Requests longer than the platform limit are capped at that limit.
     examples: |-
       ban @someone 10m
-      ban @someone 600
+      ban@someone10m
+      ban @someone 10
       ban @someone 1h30m
       ban @someone 1 day
     arguments:
       target: The member to mute, you can simply @ them
-      duration: Mute duration, e.g. 600 / 10m / 1h30m / 1 day
+      duration: Mute duration, e.g. 10 (minutes) / 10m / 1h30m / 1 day
   unban:
     description: Unmute a group member
     usage: Lift the mute of the given group member.
@@ -21,6 +22,13 @@ commands:
       unban @someone
     arguments:
       target: The member to unmute, you can simply @ them
+  kick:
+    description: Remove a group member
+    usage: Remove the given group member. The bot needs permission to remove members.
+    examples: |-
+      kick @someone
+    arguments:
+      target: The member to remove, you can simply @ them
 
 qq-ban:
   language-name: English
@@ -28,13 +36,18 @@ qq-ban:
   need-target: Please @ the member to operate on, or provide a user ID directly.
   cannot-ban-self: You cannot do this to yourself.
   cannot-ban-bot: You cannot do this to the bot.
+  cannot-kick-self: You cannot remove yourself.
+  cannot-kick-bot: You cannot remove the bot.
   unsupported-adapter: The current adapter does not provide a mute interface. Please make sure a QQ official bot adapter with group mute support (e.g. adapter-qq-crack) is enabled.
+  unsupported-kick-adapter: The current adapter does not provide a member removal interface. Please make sure a QQ official bot adapter with this feature (e.g. adapter-qq-crack) is enabled.
   missing-duration: 'Please provide a duration, e.g. `10m`, `1h30m` or `1 day`.'
-  invalid-duration: 'Unrecognized duration: {input}. Try `600` (seconds), `10m`, `1h30m`, `1 hour and 30 minutes` or `1 day`.'
+  invalid-duration: 'Unrecognized duration: {input}. Try `10` (minutes), `10m`, `1h30m`, `1 hour and 30 minutes` or `1 day`.'
   mute-failed: 'Failed to mute: {reason}'
   unmute-failed: 'Failed to unmute: {reason}'
+  kick-failed: 'Failed to remove member: {reason}'
   banned: ' has been muted for {duration}.'
   unbanned: ' has been unmuted.'
+  kicked: ' has been removed from the group.'
   duration-day: '{count} day(s)'
   duration-hour: '{count} hour(s)'
   duration-minute: '{count} minute(s)'

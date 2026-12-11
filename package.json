@@ -1,7 +1,7 @@
 {
   "name": "koishi-plugin-qq-ban",
   "version": "0.1.1",
-  "description": "Koishi plugin that mutes and unmutes QQ group members through the QQ official bot adapter.",
+  "description": "Koishi plugin that mutes, unmutes, and removes QQ group members through the QQ official bot adapter.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "exports": {
@@ -37,6 +37,7 @@
     "qq",
     "ban",
     "mute",
+    "kick",
     "禁言"
   ],
   "devDependencies": {
@@ -51,8 +52,8 @@
   },
   "koishi": {
     "description": {
-      "en": "Use command to mute and unmute QQ group members.",
-      "zh": "通过指令来控制 QQ 群成员禁言与解禁。"
+      "en": "Use commands to mute, unmute, and remove QQ group members.",
+      "zh": "通过指令来控制 QQ 群成员禁言、解禁与移出。"
     },
     "locales": [
       "zh-CN",

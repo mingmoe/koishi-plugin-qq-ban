@@ -59,8 +59,8 @@ export function parseDuration(input: string): number | null {
   const text = normalizeText(String(input ?? '').trim().toLowerCase())
   if (!text) return null
 
-  // 不带单位时按秒处理
-  if (/^\d+(?:\.\d+)?$/.test(text)) return toSeconds(Number(text))
+  // 不带单位时按分钟处理
+  if (/^\d+(?:\.\d+)?$/.test(text)) return toSeconds(Number(text) * UNIT_SECONDS.m)
 
   let total = 0
   let cursor = 0
