@@ -1,6 +1,6 @@
 {
   "name": "koishi-plugin-qq-ban",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Koishi plugin that mutes, unmutes, and removes QQ group members through the QQ official bot adapter.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
